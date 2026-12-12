@@ -1,0 +1,5 @@
+# `cargo xtask <command>` runs the project commands in xtask/src/main.rs.
+# This folder has no rust-toolchain.toml, so xtask builds with your default
+# toolchain for your computer. firmware/ has its own config for the chip.
+[alias]
+xtask = "run --quiet --manifest-path xtask/Cargo.toml --"

@@ -1,0 +1,11 @@
+# Thresholds for the clippy lints enabled in Cargo.toml.
+
+# large_stack_frames: a function may use at most 1 KB of stack.
+stack-size-threshold = 1024
+
+# large_stack_arrays: local arrays over 512 bytes eat the small ESP32 stack.
+array-size-threshold = 512
+
+# large_enum_variant: an enum takes the size of its largest variant, even when
+# it holds a small one.
+enum-variant-size-threshold = 64

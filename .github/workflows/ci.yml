@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  # Same version as in README.md.
+  ESP_TOOLCHAIN: 1.100.0.0
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # The `esp` toolchain. A fresh install takes 2 minutes.
+      - id: toolchain-cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.rustup/toolchains/esp
+            ~/exports
+          key: esp-toolchain-${{ runner.os }}-${{ env.ESP_TOOLCHAIN }}
+
+      # Stable stays the default toolchain, so xtask builds with it, and
+      # firmware/rust-toolchain.toml selects `esp` inside firmware/.
+      # Exact version: the action's `v1` tag still points to a 2022 release.
+      - if: steps.toolchain-cache.outputs.cache-hit != 'true'
+        uses: esp-rs/xtensa-toolchain@v1.7.0
+        with:
+          buildtargets: esp32s3
+          version: ${{ env.ESP_TOOLCHAIN }}
+
+      # What the action above does after the install.
+      - if: steps.toolchain-cache.outputs.cache-hit == 'true'
+        run: |
+          source "$HOME/exports"
+          echo "$PATH" >> "$GITHUB_PATH"
+
+      # Compiled crates. `core` for the chip (build-std) still rebuilds each run.
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: toolchain-cache-v1
+          workspaces: |
+            firmware
+            xtask
+
+      # The first `--` ends xtask's own arguments, the second one passes
+      # `-D warnings` from cargo clippy to clippy, so any warning fails CI.
+      - run: cargo xtask lint -- -- -D warnings
+
+      # clippy only type-checks. A release build also runs the linker.
+      - run: cargo xtask build --release

@@ -1,0 +1,3 @@
+# Groups imports: std, external crates, crate. Unstable, needs the nightly
+# rustfmt of the `esp` toolchain, so it isn't in the root for xtask.
+group_imports = "StdExternalCrate"

@@ -1,0 +1,31 @@
+{
+  "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        // firmware/ and xtask/ are two separate Cargo projects. rust-analyzer
+        // runs cargo inside each one, so firmware/ gets the esp toolchain and
+        // chip target from its own rust-toolchain.toml and .cargo/config.toml,
+        // and xtask/ builds for your computer.
+        "linkedProjects": ["firmware/Cargo.toml", "xtask/Cargo.toml"],
+        "cargo": {
+          // Skip tests and benches: they need std, which the chip doesn't have.
+          "allTargets": false,
+          // rust-analyzer itself runs on the stable toolchain (see `server`
+          // below), and rustup passes RUSTUP_TOOLCHAIN=stable down to every
+          // cargo it starts. That variable beats rust-toolchain.toml, so cargo
+          // check in firmware/ would use stable, fail on the chip target, and
+          // show no errors. `null` removes the variable for cargo.
+          "extraEnv": {
+            "RUSTUP_TOOLCHAIN": null,
+          },
+        },
+        // The esp toolchain ships no rust-analyzer, so run the one from stable.
+        "server": {
+          "extraEnv": {
+            "RUSTUP_TOOLCHAIN": "stable",
+          },
+        },
+      },
+    },
+  },
+}

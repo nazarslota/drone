@@ -1,0 +1,32 @@
+name: Delete merged branch
+
+on:
+  pull_request:
+    types: [closed]
+
+jobs:
+  delete:
+    # Only merged PRs (a closed one keeps its branch), only branches of this
+    # repository, and never the default branch.
+    if: >-
+      github.event.pull_request.merged &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref != github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # The branch name goes through env, not straight into the script, so a
+      # name with shell characters can't run as a command.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          # Skip if someone already deleted it, e.g. by hand on GitHub.
+          if gh api "repos/$REPO/git/ref/heads/$BRANCH" --silent; then
+            gh api -X DELETE "repos/$REPO/git/refs/heads/$BRANCH"
+            echo "Deleted $BRANCH"
+          else
+            echo "$BRANCH is already gone"
+          fi

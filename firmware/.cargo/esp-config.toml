@@ -1,0 +1,4 @@
+# Keep user/runtime configuration values in this file.
+[env]
+# Log levels, like RUST_LOG, e.g. `info,drone::gy521=debug`.
+ESP_LOG = "info"

@@ -1,0 +1,9 @@
+[package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+name = "xtask"
+publish = false
+version = "0.1.0"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
