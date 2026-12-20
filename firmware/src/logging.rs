@@ -4,10 +4,11 @@
 use core::convert::Infallible;
 
 use embedded_io::{ErrorType, Write};
-use esp_hal::Blocking;
 use esp_hal::peripherals::{GPIO19, GPIO20, GPIO43, UART0, USB_DEVICE};
+use esp_hal::rtc_cntl::SocResetReason;
 use esp_hal::uart::{self, UartTx};
 use esp_hal::usb::usb_serial_jtag::{self, UsbSerialJtag, UsbSerialJtagTx};
+use esp_hal::{Blocking, clock, efuse, system};
 use static_cell::StaticCell;
 
 /// esp-log needs the writer for the whole run, hence a static.
@@ -34,6 +35,43 @@ pub fn init(
     let (_, usb) = usb.split();
 
     esp_log::init(WRITER.init(BothPorts { uart, usb }));
+}
+
+/// Logs what runs on the chip and why it (re)started. Call it after [`init`].
+///
+/// ```text
+/// INFO - drone 0.1.0 (749bd72, debug)
+/// INFO - ESP32-S3 rev 0.2, CPU 240000000 Hz, MAC 24:58:7c:aa:bb:cc
+/// WARN - Reset: CoreSw
+/// ```
+pub fn startup() {
+    let profile = if cfg!(debug_assertions) {
+        "debug"
+    } else {
+        "release"
+    };
+    log::info!(
+        "{} {} ({}, {profile})",
+        env!("CARGO_PKG_NAME"),
+        env!("CARGO_PKG_VERSION"),
+        env!("GIT_SHA"),
+    );
+
+    let revision = efuse::chip_revision();
+    log::info!(
+        "ESP32-S3 rev {}.{}, CPU {}, MAC {}",
+        revision.major,
+        revision.minor,
+        clock::cpu_clock(),
+        efuse::base_mac_address(),
+    );
+
+    // Not power on: a release panic, a watchdog or a brownout.
+    match system::reset_reason() {
+        Some(SocResetReason::ChipPowerOn) => log::info!("Reset: power on"),
+        Some(reason) => log::warn!("Reset: {reason:?}"),
+        None => log::warn!("Reset: unknown"),
+    }
 }
 
 /// Copies every byte to both ports.
