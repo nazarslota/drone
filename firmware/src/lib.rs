@@ -3,3 +3,5 @@
 #![no_std]
 
 pub mod logging;
+#[doc(hidden)]
+pub mod panic;
