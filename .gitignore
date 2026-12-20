@@ -17,3 +17,16 @@ target/
 
 # Ignore .DS_Store file in mac
 **/.DS_Store
+
+# KiCad: lock files, per-user view settings, local history and backups
+*.lck
+*.kicad_prl
+.history/
+*-backups/
+fp-info-cache
+_autosave-*
+\#auto_saved_files\#
+*.kicad_pcb-bak
+*.kicad_sch-bak
+# Plots: KiCad makes them again from the board and schematic files.
+hardware/*.pdf
