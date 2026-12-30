@@ -1,0 +1,14 @@
+# Rules for rumdl, the Markdown checker and formatter that Zed runs.
+[global]
+# MD060 aligns table columns. It is off by default.
+extend-enable = ["MD060"]
+
+[MD013]
+line-length = 80
+# Wrap long lines on format. Tables and code blocks stay as they are.
+reflow = true
+tables = false
+code-blocks = false
+
+[MD060]
+style = "aligned"
