@@ -42,7 +42,7 @@ enum Task {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
         cargo_args: Vec<String>,
     },
-    /// Format the code of firmware/ and xtask/ with rustfmt
+    /// Format the code of core/, firmware/ and xtask/ with rustfmt
     Fmt,
     /// Check formatting with rustfmt, then look for suspicious code with clippy
     Lint {
@@ -52,6 +52,12 @@ enum Task {
     },
     /// Print what the board outputs without writing new firmware
     Monitor,
+    /// Run the tests of core/ on this computer
+    Test {
+        /// Extra arguments for cargo, e.g. duty to run only matching tests
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        cargo_args: Vec<String>,
+    },
 }
 
 fn main() -> ExitCode {
@@ -67,6 +73,7 @@ fn main() -> ExitCode {
         Task::Fmt => fmt(&[]),
         Task::Lint { cargo_args } => lint(&cargo_args),
         Task::Monitor => run(Command::new("espflash").args(["monitor", "--chip", "esp32s3"])),
+        Task::Test { cargo_args } => cargo(&project_dir("core"), "test", &cargo_args),
     };
 
     if ok {
@@ -80,7 +87,7 @@ fn main() -> ExitCode {
 /// Cargo.toml, so a plain `cargo fmt` there finds nothing to format.
 fn fmt(args: &[String]) -> bool {
     let mut ok = true;
-    for project in ["firmware", "xtask"] {
+    for project in ["core", "firmware", "xtask"] {
         ok &= cargo(&project_dir(project), "fmt", args);
     }
     ok
@@ -89,6 +96,9 @@ fn fmt(args: &[String]) -> bool {
 /// Runs every check, even after one fails, so you see all problems at once.
 fn lint(clippy_args: &[String]) -> bool {
     let mut ok = fmt(&["--check".to_string()]);
+    // `--all-targets` checks the tests too.
+    let core_args = [&["--all-targets".to_string()], clippy_args].concat();
+    ok &= cargo(&project_dir("core"), "clippy", &core_args);
     ok &= cargo(&project_dir("firmware"), "clippy", clippy_args);
     ok
 }
