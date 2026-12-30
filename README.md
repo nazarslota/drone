@@ -155,6 +155,8 @@ the `esp` toolchain.
 - `firmware/src/lib.rs`: the list of the firmware's modules.
 - `firmware/src/logging.rs`: sends log output to both serial ports of the
   DevKitC-1.
+- `firmware/src/motors.rs`: sets up PWM on the motor pins and connects the motor
+  driver to them.
 - `firmware/.cargo/config.toml`: chip target, `build-std`, and `espflash` as the
   runner for `cargo run`.
 - `firmware/build.rs`: passes the `linkall.x` memory layout to the linker and

@@ -1,7 +1,7 @@
 #![no_std]
 #![no_main]
 
-use drone::logging;
+use drone::{logging, motors};
 use embassy_executor::Spawner;
 use embassy_time::Timer;
 use esp_hal::clock::CpuClock;
@@ -31,6 +31,15 @@ async fn main(_spawner: Spawner) {
     // The scheduler ticks on this timer. `Timer::after` needs it running.
     let timg0 = TimerGroup::new(peripherals.TIMG0);
     esp_rtos::start(timg0.timer0);
+
+    // Nothing sets a throttle yet, so the motors stay stopped.
+    let _motors = motors::init(
+        peripherals.LEDC,
+        peripherals.GPIO1,
+        peripherals.GPIO9,
+        peripherals.GPIO7,
+        peripherals.GPIO4,
+    );
 
     loop {
         Timer::after_secs(1).await;

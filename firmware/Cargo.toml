@@ -10,6 +10,9 @@ name = "drone"
 path = "./src/bin/main.rs"
 
 [dependencies]
+# Drone
+drone-core = { path = "../core" }
+
 # Chip
 esp-bootloader-esp-idf = { version = "0.7.0", features = ["esp32s3"] }
 esp-hal = { version = "~1.3.0", features = ["esp32s3", "unstable"] }
