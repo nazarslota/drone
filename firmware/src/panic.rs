@@ -17,11 +17,7 @@ use esp_hal::system;
 /// drone::panic_handler!();
 ///
 /// // Stop the motors before anything else.
-/// drone::panic_handler!(stop_motors);
-///
-/// fn stop_motors() {
-///     // ...
-/// }
+/// drone::panic_handler!(motors::force_stop);
 /// ```
 ///
 /// The functions must not panic. A panic inside one skips the rest of them

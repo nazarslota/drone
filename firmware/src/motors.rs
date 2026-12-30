@@ -12,7 +12,7 @@
 
 use drone_core::drivers::motors::Motors;
 use drone_core::quad::Quad;
-use esp_hal::gpio::{AnyPin, DriveMode};
+use esp_hal::gpio::{AnyPin, DriveMode, Level, Output, OutputConfig};
 use esp_hal::ledc::channel::{self, Channel, ChannelIFace};
 use esp_hal::ledc::timer::{self, Timer, TimerIFace};
 use esp_hal::ledc::{LSGlobalClkSource, Ledc, LowSpeed};
@@ -62,6 +62,25 @@ pub fn init(
         rear_left: channel(&ledc, timer, channel::Number::Channel3, rear_left.into()),
     })
     .expect("an LEDC channel accepts every duty")
+}
+
+/// Takes the motor pins away from PWM and holds them low. Pass it to
+/// [`panic_handler!`](crate::panic_handler): PWM keeps running after a panic.
+///
+/// The motors stay off until the chip restarts.
+pub fn force_stop() {
+    // SAFETY: at worst another owner of a pin loses control of it, and the
+    // motor stops.
+    let pins: [AnyPin<'static>; 4] = unsafe {
+        [
+            GPIO1::steal().into(),
+            GPIO9::steal().into(),
+            GPIO7::steal().into(),
+            GPIO4::steal().into(),
+        ]
+    };
+    // The pins stay low after the outputs are dropped.
+    _ = pins.map(|pin| Output::new(pin, Level::Low, OutputConfig::default()));
 }
 
 /// Connects one LEDC channel to `pin`, at 0% duty.
