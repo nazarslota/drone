@@ -10,8 +10,9 @@ use esp_hal::timer::timg::TimerGroup;
 // The app descriptor the ESP-IDF bootloader checks before it starts the firmware.
 esp_bootloader_esp_idf::esp_app_desc!();
 
-// Logs a panic, then halts (debug) or restarts (release) the chip.
-drone::panic_handler!();
+// On a panic: stops the motors, logs the message, then halts (debug) or restarts
+// (release) the chip.
+drone::panic_handler!(motors::force_stop);
 
 // The macro runs this function as the first task of an Embassy executor.
 #[esp_rtos::main]
