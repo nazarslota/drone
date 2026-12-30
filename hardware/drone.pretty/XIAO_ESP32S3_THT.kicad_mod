@@ -2,7 +2,7 @@
 	(version 20260206)
 	(generator "drone")
 	(layer "F.Cu")
-	(descr "Seeed XIAO ESP32-S3, header pins through the inner holes (rows 15.24 mm apart, 6 perfboard columns), pads 15/16 are holes for wires from BAT+/BAT- under the board")
+	(descr "Seeed XIAO ESP32-S3, header pins through the inner holes (rows 15.24 mm apart, 6 perfboard columns), pads 15/16 are holes for wires from BAT+/BAT- under the board, placed under the real pads (Seeed v1.5 PCB: BAT- 3.18/5.33, BAT+ 3.18/7.24 mm from pin 1; holes one column further in, by choice)")
 	(property "Reference" "REF**"
 		(at 0.000 5.390 0)
 		(layer "F.SilkS")
@@ -213,7 +213,7 @@
 		(effects (font (size 0.8 0.8) (thickness 0.120)))
 	)
 	(pad "15" thru_hole circle
-		(at 5.08 10.160)
+		(at 5.08 7.620)
 		(size 1.7 1.7)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
@@ -221,7 +221,7 @@
 		(uuid "9606762c-0010-4e6c-a5b8-fd0e54fdbbb3")
 	)
 	(pad "16" thru_hole circle
-		(at 5.08 12.700)
+		(at 5.08 5.080)
 		(size 1.7 1.7)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
@@ -229,13 +229,13 @@
 		(uuid "6684b603-b024-40ab-bfdb-3297afcf12ef")
 	)
 	(fp_text user "BAT+"
-		(at 5.08 8.760 0)
+		(at 7.45 7.620 0)
 		(layer "F.SilkS")
 		(uuid "93659d2e-ccb5-43b3-8047-e1e325ecff44")
 		(effects (font (size 0.8 0.8) (thickness 0.120)))
 	)
 	(fp_text user "BAT-"
-		(at 5.08 14.100 0)
+		(at 7.45 5.080 0)
 		(layer "F.SilkS")
 		(uuid "524b59b8-ff0f-46cb-aa80-245ea6b01fd9")
 		(effects (font (size 0.8 0.8) (thickness 0.120)))
