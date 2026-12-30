@@ -2,11 +2,15 @@
   "lsp": {
     "rust-analyzer": {
       "initialization_options": {
-        // firmware/ and xtask/ are two separate Cargo projects. rust-analyzer
+        // core/, firmware/ and xtask/ are separate Cargo projects. rust-analyzer
         // runs cargo inside each one, so firmware/ gets the esp toolchain and
         // chip target from its own rust-toolchain.toml and .cargo/config.toml,
         // and xtask/ builds for your computer.
-        "linkedProjects": ["firmware/Cargo.toml", "xtask/Cargo.toml"],
+        "linkedProjects": [
+          "core/Cargo.toml",
+          "firmware/Cargo.toml",
+          "xtask/Cargo.toml"
+        ],
         "cargo": {
           // Skip tests and benches: they need std, which the chip doesn't have.
           "allTargets": false,

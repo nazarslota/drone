@@ -44,12 +44,16 @@ jobs:
         with:
           key: toolchain-cache-v1
           workspaces: |
+            core
             firmware
             xtask
 
       # The first `--` ends xtask's own arguments, the second one passes
       # `-D warnings` from cargo clippy to clippy, so any warning fails CI.
       - run: cargo xtask lint -- -- -D warnings
+
+      # The tests of core/ run here, no board needed.
+      - run: cargo xtask test
 
       # clippy only type-checks. A release build also runs the linker.
       - run: cargo xtask build --release

@@ -123,26 +123,33 @@ list.
 | `cargo xtask build`   | Builds the firmware into `firmware/target/xtensa-esp32s3-none-elf/debug/drone`. |
 | `cargo xtask flash`   | Writes the firmware to a board on USB and prints its output. Ctrl+C stops it.   |
 | `cargo xtask doc`     | Builds docs for the exact crate versions in use. `--open` shows them.           |
-| `cargo xtask fmt`     | Formats `firmware/` and `xtask/` with rustfmt.                                  |
-| `cargo xtask lint`    | Checks formatting of `firmware/` and `xtask/` with rustfmt, then runs clippy.   |
+| `cargo xtask fmt`     | Formats `core/`, `firmware/` and `xtask/` with rustfmt.                         |
+| `cargo xtask lint`    | Checks formatting with rustfmt, then runs clippy on `core/` and `firmware/`.    |
 | `cargo xtask monitor` | Prints the board's output without flashing.                                     |
+| `cargo xtask test`    | Runs the tests of `core/` on your computer. No board needed.                    |
 
-`build`, `flash`, `doc` and `lint` pass extra arguments on to cargo. A debug
-build stops the chip after a panic so the message stays on screen. A release
-build (`cargo xtask build --release`) restarts the chip.
+`build`, `flash`, `doc`, `lint` and `test` pass extra arguments on to cargo. A
+debug build stops the chip after a panic so the message stays on screen. A
+release build (`cargo xtask build --release`) restarts the chip.
 
 Plain `cargo build` inside `firmware/` works too.
 
 ## Files
 
-The repository holds two Cargo projects. `firmware/` builds for the chip, and
-`xtask/` builds for your computer and runs the commands above. They sit in
-separate folders because Cargo applies a `.cargo/config.toml` to everything
-under its folder, and rustup does the same with `rust-toolchain.toml`. Inside
-`firmware/`, `xtask` would get the chip target and the `esp` toolchain.
+The repository holds three Cargo projects. `firmware/` builds for the chip.
+`core/` holds the code that does not depend on the chip, and its tests run on
+your computer. `xtask/` builds for your computer and runs the commands above.
+They sit in separate folders because Cargo applies a `.cargo/config.toml` to
+everything under its folder, and rustup does the same with
+`rust-toolchain.toml`. Inside `firmware/`, `xtask` would get the chip target and
+the `esp` toolchain.
 
 - `.cargo/config.toml`: defines the `cargo xtask` alias.
 - `xtask/src/main.rs`: the commands.
+- `core/src/quad.rs`: `Quad`, one value per motor, named by its place on the
+  frame.
+- `core/src/drivers/motors.rs`: the motor driver. It turns a throttle from 0.0
+  to 1.0 into a PWM duty cycle.
 - `firmware/src/bin/main.rs`: the firmware. It sets up the parts below and runs
   them.
 - `firmware/src/lib.rs`: the list of the firmware's modules.
@@ -157,12 +164,13 @@ under its folder, and rustup does the same with `rust-toolchain.toml`. Inside
   stack.
 - `firmware/rustfmt.toml`: makes rustfmt split `use` lines into std, external
   crates and `crate::`.
-- `.zed/`, `.vscode/`: point rust-analyzer at both projects.
+- `.zed/`, `.vscode/`: point rust-analyzer at all three projects.
 - `CONTRIBUTING.md`: commit message, branch and pull request rules.
 - `.github/pull_request_template.md`: the form GitHub fills a new pull request
   description with.
 - `.github/workflows/ci.yml`: on every push to `main` and every pull request,
-  GitHub runs `cargo xtask lint` (warnings fail the run) and a release build.
+  GitHub runs `cargo xtask lint` (warnings fail the run), `cargo xtask test` and
+  a release build.
 - `.github/workflows/delete-merged-branch.yml`: deletes a pull request's branch
   on GitHub after the merge.
 - `LICENSE-MIT`, `LICENSE-APACHE`: the two licenses, see below.
