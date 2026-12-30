@@ -1472,9 +1472,9 @@
 		(layer "F.Cu")
 		(uuid "2a251a88-f682-46ca-86c4-dae9d22b4e18")
 		(at 67.65 55.79)
-		(descr "Seeed XIAO ESP32-S3, header pins through the inner holes (rows 15.24 mm apart, 6 perfboard columns), pads 15/16 are holes for wires from BAT+/BAT- under the board")
+		(descr "Seeed XIAO ESP32-S3, header pins through the inner holes (rows 15.24 mm apart, 6 perfboard columns), pads 15/16 are holes for wires from BAT+/BAT- under the board, placed under the real pads (Seeed v1.5 PCB: BAT- 3.18/5.33, BAT+ 3.18/7.24 mm from pin 1; holes one column further in, by choice)")
 		(property "Reference" "U1"
-			(at 5.08 6.985 0)
+			(at 7.62 11.43 0)
 			(layer "F.SilkS")
 			(uuid "984e44d7-f736-4739-abcd-7c17442d8e23")
 			(effects
@@ -1645,7 +1645,7 @@
 			)
 		)
 		(fp_text user "BAT+"
-			(at 5.08 8.76 0)
+			(at 7.45 7.62 0)
 			(layer "F.SilkS")
 			(uuid "2b5febb9-1e25-437d-8b47-552ed39d822a")
 			(effects
@@ -1656,7 +1656,7 @@
 			)
 		)
 		(fp_text user "BAT-"
-			(at 5.08 14.1 0)
+			(at 7.45 5.08 0)
 			(layer "F.SilkS")
 			(uuid "660e3dec-f006-42c5-ad78-d63dcd6f316d")
 			(effects
@@ -1881,7 +1881,7 @@
 			(uuid "bec19086-d94d-4f52-9133-98beb811d37a")
 		)
 		(pad "15" thru_hole circle
-			(at 5.08 10.16)
+			(at 5.08 7.62)
 			(size 1.7 1.7)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -1890,7 +1890,7 @@
 			(uuid "82e651f6-b3c8-4904-be27-fa963505cb60")
 		)
 		(pad "16" thru_hole circle
-			(at 5.08 12.7)
+			(at 5.08 5.08)
 			(size 1.7 1.7)
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
@@ -12662,6 +12662,38 @@
 		)
 	)
 	(segment
+		(start 72.73 60.87)
+		(end 75.27 60.87)
+		(width 1)
+		(layer "B.Cu")
+		(net "/GND")
+		(uuid "efa04db6-1f76-4113-ae29-55eaaa956497")
+	)
+	(segment
+		(start 75.27 60.87)
+		(end 77.81 60.87)
+		(width 1)
+		(layer "B.Cu")
+		(net "/GND")
+		(uuid "be9c1f53-4dfe-4494-8334-c37fb5b6eb7c")
+	)
+	(segment
+		(start 72.73 63.41)
+		(end 75.27 63.41)
+		(width 1)
+		(layer "B.Cu")
+		(net "/+BATT")
+		(uuid "b980ff1e-4438-4621-8e79-89b69a295410")
+	)
+	(segment
+		(start 75.27 63.41)
+		(end 75.27 65.95)
+		(width 1)
+		(layer "B.Cu")
+		(net "/+BATT")
+		(uuid "bb4675fc-e83b-4a12-a77b-2d99243a4d1b")
+	)
+	(segment
 		(start 95.59 106.59)
 		(end 72.729999 106.59)
 		(width 0.6)
@@ -13036,14 +13068,6 @@
 		(layer "B.Cu")
 		(net "/+BATT")
 		(uuid "7e4a1cba-c078-4f18-a03a-a1b355f20014")
-	)
-	(segment
-		(start 75.27 65.95)
-		(end 72.729999 65.95)
-		(width 1)
-		(layer "B.Cu")
-		(net "/+BATT")
-		(uuid "83f1086b-7f7a-4590-b6fe-842ccb9015a7")
 	)
 	(segment
 		(start 72.729999 106.59)
@@ -13718,14 +13742,6 @@
 		(uuid "31a86779-3b2b-4efd-8577-1ef5f03b3978")
 	)
 	(segment
-		(start 77.81 78.65)
-		(end 75.27 78.65)
-		(width 1)
-		(layer "B.Cu")
-		(net "/GND")
-		(uuid "330cc6d8-151e-42c0-ba74-6582de54df12")
-	)
-	(segment
 		(start 54.949999 78.65)
 		(end 54.949999 76.11)
 		(width 1)
@@ -13740,14 +13756,6 @@
 		(layer "B.Cu")
 		(net "/GND")
 		(uuid "48ceed3a-6eed-4d3a-8ebc-c963b5f4d336")
-	)
-	(segment
-		(start 72.729999 73.57)
-		(end 72.729999 71.03)
-		(width 1)
-		(layer "B.Cu")
-		(net "/GND")
-		(uuid "49363beb-8912-43c0-ab4b-5b5534387a3c")
 	)
 	(segment
 		(start 54.949999 71.03)
@@ -13950,14 +13958,6 @@
 		(uuid "8be11372-cefe-4878-b53d-c1ce348ca5f6")
 	)
 	(segment
-		(start 72.729999 76.11)
-		(end 72.729999 73.57)
-		(width 1)
-		(layer "B.Cu")
-		(net "/GND")
-		(uuid "8dd65f50-7b1e-4d01-8350-d03aaeb50ccd")
-	)
-	(segment
 		(start 77.81 58.33)
 		(end 77.81 60.87)
 		(width 1)
@@ -13996,14 +13996,6 @@
 		(layer "B.Cu")
 		(net "/GND")
 		(uuid "a1d58ef3-496c-4597-a47f-ad726cea2fd7")
-	)
-	(segment
-		(start 75.27 78.65)
-		(end 72.729999 78.65)
-		(width 1)
-		(layer "B.Cu")
-		(net "/GND")
-		(uuid "a6807cb8-5aaa-4bd0-9324-428b7f118ab9")
 	)
 	(segment
 		(start 93.05 78.65)
@@ -14102,14 +14094,6 @@
 		(uuid "c2335307-626f-4deb-938c-dde0e7a5c388")
 	)
 	(segment
-		(start 72.729999 78.65)
-		(end 72.729999 76.11)
-		(width 1)
-		(layer "B.Cu")
-		(net "/GND")
-		(uuid "c8da50a2-77a3-47ed-be6d-d855e58c4eed")
-	)
-	(segment
 		(start 77.81 68.49)
 		(end 77.81 71.03)
 		(width 1)
@@ -14164,14 +14148,6 @@
 		(layer "B.Cu")
 		(net "/GND")
 		(uuid "e36ef31c-9007-4377-a60c-af4279da1dbd")
-	)
-	(segment
-		(start 72.729999 71.03)
-		(end 72.729999 68.49)
-		(width 1)
-		(layer "B.Cu")
-		(net "/GND")
-		(uuid "ef8be743-41ec-4671-a5c6-40a04a8de4b0")
 	)
 	(segment
 		(start 77.81 60.87)
