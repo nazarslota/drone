@@ -157,6 +157,8 @@ the `esp` toolchain.
   DevKitC-1.
 - `firmware/src/motors.rs`: sets up PWM on the motor pins and connects the motor
   driver to them.
+- `firmware/examples/motors.rs`: test firmware for the motor pins. Take the
+  props off, then run `cargo xtask flash --example motors`.
 - `firmware/.cargo/config.toml`: chip target, `build-std`, and `espflash` as the
   runner for `cargo run`.
 - `firmware/build.rs`: passes the `linkall.x` memory layout to the linker and

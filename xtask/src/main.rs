@@ -99,7 +99,10 @@ fn lint(clippy_args: &[String]) -> bool {
     // `--all-targets` checks the tests too.
     let core_args = [&["--all-targets".to_string()], clippy_args].concat();
     ok &= cargo(&project_dir("core"), "clippy", &core_args);
-    ok &= cargo(&project_dir("firmware"), "clippy", clippy_args);
+    // Everything but the tests: they need std, which the chip doesn't have.
+    let targets = ["--lib", "--bins", "--examples"].map(String::from);
+    let firmware_args = [&targets, clippy_args].concat();
+    ok &= cargo(&project_dir("firmware"), "clippy", &firmware_args);
     ok
 }
 
